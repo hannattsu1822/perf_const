@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Performance</title>
+    
+    <!-- Bulma CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    
+    <!-- Google Material Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar is-white" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <div class="navbar-item">
+                <span class="material-symbols-outlined mr-2">assessment</span>
+                <strong>Sistema de Performance</strong>
+            </div>
+        </div>
+
+        <div class="navbar-menu">
+            <div class="navbar-end">
+                <div class="navbar-item">
+                    <div class="buttons">
+                        <a class="button is-light">
+                            <span class="material-symbols-outlined icon-inline">person</span>
+                            <span id="userName">Carregando...</span>
+                        </a>
+                        <button id="btnLogout" class="button is-light">
+                            <span class="material-symbols-outlined icon-inline">logout</span>
+                            <span>Sair</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Welcome Card -->
+            <div class="box welcome-card">
+                <div class="media">
+                    <div class="media-left">
+                        <span class="material-symbols-outlined icon-avatar">account_circle</span>
+                    </div>
+                    <div class="media-content">
+                        <h2 class="title is-4">
+                            Bem-vindo(a), <span id="userNameWelcome"></span>
+                        </h2>
+                        <div class="content">
+                            <p class="mb-1">
+                                <span class="material-symbols-outlined icon-inline">badge</span>
+                                <strong>Matrícula:</strong> <span id="userMatricula"></span>
+                            </p>
+                            <p class="mb-1">
+                                <span class="material-symbols-outlined icon-inline">work</span>
+                                <strong>Cargo:</strong> <span id="userCargo"></span>
+                            </p>
+                            <p class="mb-0">
+                                <span class="material-symbols-outlined icon-inline">shield</span>
+                                <strong>Nível de Acesso:</strong> <span id="userNivelAcesso" class="tag is-primary"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="columns is-multiline">
+                <div class="column is-4">
+                    <div class="box has-text-centered stat-card">
+                        <span class="material-symbols-outlined icon-stat has-text-info">analytics</span>
+                        <p class="title is-1 has-text-info mt-3">0</p>
+                        <p class="subtitle is-6 has-text-grey">Métricas Registradas</p>
+                    </div>
+                </div>
+
+                <div class="column is-4">
+                    <div class="box has-text-centered stat-card">
+                        <span class="material-symbols-outlined icon-stat has-text-success">flag</span>
+                        <p class="title is-1 has-text-success mt-3">0</p>
+                        <p class="subtitle is-6 has-text-grey">Metas Ativas</p>
+                    </div>
+                </div>
+
+                <div class="column is-4">
+                    <div class="box has-text-centered stat-card">
+                        <span class="material-symbols-outlined icon-stat has-text-warning">trending_up</span>
+                        <p class="title is-1 has-text-warning mt-3">0%</p>
+                        <p class="subtitle is-6 has-text-grey">Performance Geral</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

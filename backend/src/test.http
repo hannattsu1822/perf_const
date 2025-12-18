@@ -1,0 +1,44 @@
+### Variáveis
+@baseUrl = http://localhost:3000/api/v1/auth
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibWF0cmljdWxhIjoiYWRtaW4iLCJuaXZlbF9hY2Vzc28iOiJhZG1pbiIsImlhdCI6MTc2NTcxOTk3OCwiZXhwIjoxNzY1NzIzNTc4fQ.8vYOzuO6UWsYmFWh5Pk8GGQHpYB2mKgJnm-xseYvKxI
+
+### Criar usuário admin
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "matricula": "admin",
+  "senha": "admin123",
+  "nome": "Administrador",
+  "cargo": "Administrador do Sistema",
+  "nivel_acesso": "admin"
+}
+
+### Criar usuário normal
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "matricula": "123456",
+  "senha": "senha123",
+  "nome": "João Silva",
+  "cargo": "Analista",
+  "nivel_acesso": "user"
+}
+
+### Login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "matricula": "admin",
+  "senha": "admin123"
+}
+
+### Pegar dados do usuário logado (precisa do token)
+GET {{baseUrl}}/me
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{baseUrl}}/logout
+Authorization: Bearer {{token}}
